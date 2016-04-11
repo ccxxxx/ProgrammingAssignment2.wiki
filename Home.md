@@ -1,26 +1,25 @@
 makeCacheMatrix <- function(x = matrix()) {
-  inv <- NULL
-  set <- function(y) {
-    x <<- y
-    inv <<- NULL
-  }
-  get <- function() x
-  setinverse <- function(inverse) inv <<- inverse
-  getinverse <- function() inv
-  list(set=set, get=get, setinverse=setinverse, getinverse=getinverse)
+m<-NULL
+set<-function(y){
+x<<-y
+m<<-NULL
+}
+get<-function() x
+setmatrix<-function(solve) m<<- solve
+getmatrix<-function() m
+list(set=set, get=get,
+setmatrix=setmatrix,
+getmatrix=getmatrix)
 }
 
-
-cacheSolve <- function(x, ...) {
-  inv <- x$getinverse()
-  if(!is.null(inv)) {
-    message("getting cached data.")
-    return(inv)
-  }
-  data <- x$get()
-  inv <- solve(data)
-  x$setinverse(inv)
-  inv
+cacheSolve <- function(x=matrix(), ...) {
+m<-x$getmatrix()
+if(!is.null(m)){
+message("getting cached data")
+return(m)
 }
-
-
+matrix<-x$get
+m<-solve(matrix, ...)
+x$setmatrix(m)
+m
+}
